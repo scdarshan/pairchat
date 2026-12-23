@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+:root {
+  --hd: #0f766e;
+  --hd-fg: #ffffff;
+  --bg: #e9e5dc;
+  --dots: rgba(15, 118, 110, 0.07);
+  --me: #d9f5d3;
+  --them: #ffffff;
+  --fg: #111b21;
+  --muted: #667781;
+  --panel: #ffffff;
+  --line: rgba(17, 27, 33, 0.1);
+  --accent: #0f766e;
+  --tick: #2d9cdb;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --hd: #134e4a;
+    --bg: #0b141a;
+    --dots: rgba(255, 255, 255, 0.035);
+    --me: #0b4f4a;
+    --them: #1f2c34;
+    --fg: #e9edef;
+    --muted: #8696a0;
+    --panel: #1f2c34;
+    --line: rgba(255, 255, 255, 0.12);
+    --accent: #2dd4bf;
+  }
+}
+
+html, body, #root { height: 100%; }
+@supports (height: 100dvh) { html, body, #root { height: 100dvh; } }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+.wallpaper {
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--dots) 1.5px, transparent 1.6px), radial-gradient(var(--dots) 1.5px, transparent 1.6px);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+button, a, label, [role="button"] { touch-action: manipulation; }
+.bubble-text { overflow-wrap: anywhere; white-space: pre-wrap; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.pop { animation: pop 0.14s ease-out; }
+@keyframes pop { from { transform: scale(0.96); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.msg-in { animation: msgin 0.16s ease-out; }
+@keyframes msgin { from { transform: translateY(6px); opacity: 0; } to { transform: none; opacity: 1; } }
+.rec-dot { animation: blink 1s infinite; }
+@keyframes blink { 50% { opacity: 0.25; } }
+@media (prefers-reduced-motion: reduce) { .pop, .msg-in, .rec-dot { animation: none; } }
+.safe-b { padding-bottom: max(env(safe-area-inset-bottom), 0px); }
+.safe-t { padding-top: env(safe-area-inset-top); }
